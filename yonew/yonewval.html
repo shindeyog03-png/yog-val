@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anna 💌</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+        /* Floating hearts */
+        
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            color: #ff4d88;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+        /* Envelope */
+        
+        .container {
+            position: relative;
+            text-align: center;
+        }
+        
+        .envelope {
+            position: relative;
+            width: 340px;
+            height: 240px;
+            background: #ff4d88;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 0 25px #ff4d88;
+            transition: 0.5s;
+        }
+        
+        .flap {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 170px solid transparent;
+            border-right: 170px solid transparent;
+            border-bottom: 120px solid #ff7aa2;
+            top: -120px;
+            left: 0;
+            transform-origin: bottom;
+            transition: 1s;
+        }
+        
+        .letter {
+            position: absolute;
+            width: 300px;
+            height: 260px;
+            background: white;
+            top: 10px;
+            left: 20px;
+            padding: 20px;
+            transform: translateY(140px);
+            transition: 1s;
+            opacity: 0;
+            border-radius: 10px;
+            color: #333;
+            overflow: auto;
+        }
+        
+        .open .flap {
+            transform: rotateX(180deg);
+        }
+        
+        .open .letter {
+            transform: translateY(-210px);
+            opacity: 1;
+        }
+        
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            color: #ff4d88;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .valentine-question {
+            font-weight: bold;
+            margin-top: 15px;
+            color: #ff4d88;
+            font-size: 16px;
+        }
+        
+        .buttons {
+            margin-top: 10px;
+        }
+        
+        button {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 20px;
+            background: #ff4d88;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #ff1f66;
+            transform: scale(1.05);
+        }
+        
+        #noBtn {
+            position: relative;
+        }
+        
+        .countdown {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #ff4d88;
+        }
+        /* Video Overlays */
+        
+        .video-overlay {
+            position: fixed;
+            top: 80%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            /* Change size here */
+            max-width: 80%;
+            border-radius: 20px;
+            box-shadow: 0 0 40px #ff4d88;
+            display: none;
+            z-index: 9000;
+        }
+        
+        .video-overlay.show {
+            opacity: 1;
+        }
+        
+        .cute-loop {
+            width: 220px;
+            margin-top: 20px;
+            border-radius: 15px;
+        }
+        /* Celebration */
+        
+        #celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            text-align: center;
+        }
+        
+        .celebrate-text {
+            font-size: 45px;
+            color: #ff4d88;
+            margin-bottom: 20px;
+            animation: pop 1s ease forwards;
+        }
+        
+        @keyframes pop {
+            0% {
+                transform: scale(0);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        /* Confetti */
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: fallConfetti 3s linear forwards;
+        }
+        
+        @keyframes fallConfetti {
+            0% {
+                transform: translateY(0) rotate(0);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Intro Video -->
+    <video id="introVideo" class="video-overlay" muted>
+    <source src="videos/intro.mp4" type="video/mp4">
+</video>
+
+    <div class="container">
+        <div class="envelope" onclick="openLetter()" id="env">
+            <div class="flap"></div>
+            <div class="letter">
+                <h2>My Beautiful Anna ❤️</h2>
+                <p>
+                    Anna,<br><br> No matter how far we are,<br> my heart beats only for you.<br> You are my happiness, my peace,<br> and my forever love. 💕
+                </p>
+
+                <div class="countdown" id="countdown"></div>
+
+                <div class="valentine-question">
+                    Anna, will you be my Valentine? 💌
+                </div>
+
+                <div class="buttons">
+                    <button onclick="yesLove()">YES 💖</button>
+                    <button id="noBtn" onmouseover="moveNo(this)">NO 😅</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration -->
+    <div id="celebration">
+
+        <!-- Celebration Explosion Video -->
+
+        <div class="celebrate-text">Yayyyyyy!!!! My wifeyyy! 💖</div>
+
+        <!-- Cute Looping Video -->
+        <video class="cute-loop" autoplay muted loop>
+        <source src="videos/cute.mp4" type="video/mp4">
+    </video>
+
+    </div>
+
+    <audio id="music" loop>
+    <source src="music.mpeg" type="audio/mpeg">
+</audio>
+
+    <script>
+        function openLetter() {
+            document.getElementById("env").classList.toggle("open");
+            document.getElementById("music").play();
+
+            const intro = document.getElementById("introVideo");
+            intro.style.display = "block";
+            intro.play();
+
+            setTimeout(() => {
+                intro.style.display = "none";
+            }, 5000);
+        }
+
+        function yesLove() {
+
+            document.getElementById("celebration").style.display = "flex";
+
+            const celebrateVid = document.getElementById("celebrateVideo");
+            celebrateVid.style.display = "block";
+            celebrateVid.play();
+
+            setTimeout(() => {
+                celebrateVid.style.display = "none";
+            }, 5000);
+
+            for (let i = 0; i < 120; i++) {
+                let confetti = document.createElement("div");
+                confetti.classList.add("confetti");
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.backgroundColor = ["#ff4d88", "#ffd700", "#00ffff", "#ff6600", "#ffffff"]
+                    [Math.floor(Math.random() * 5)];
+                confetti.style.animationDuration = (2 + Math.random() * 2) + "s";
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function moveNo(btn) {
+            btn.style.position = "absolute";
+            btn.style.left = Math.random() * 200 + "px";
+            btn.style.top = Math.random() * 150 + "px";
+        }
+
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 500);
+
+        const meetDate = new Date("2026-06-20");
+        const countdownEl = document.getElementById("countdown");
+
+        setInterval(() => {
+            const now = new Date();
+            const diff = meetDate - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            countdownEl.innerHTML = "Counting days until I see you again: " + days + " days 💞";
+        }, 1000);
+    </script>
+
+</body>
+
+</html>
